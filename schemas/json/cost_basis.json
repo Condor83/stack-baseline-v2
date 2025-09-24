@@ -1,0 +1,67 @@
+{
+  "description": "Cost basis entry for a token amount including ancillary fees.",
+  "properties": {
+    "asset": {
+      "description": "Asset symbol or contract address",
+      "title": "Asset",
+      "type": "string"
+    },
+    "quantity": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Token amount as a decimal value",
+      "title": "Quantity"
+    },
+    "unit_cost_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Unit acquisition price in USD",
+      "title": "Unit Cost Usd"
+    },
+    "gas_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": "0",
+      "description": "Gas fees incurred in USD",
+      "title": "Gas Usd"
+    },
+    "slippage_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": "0",
+      "description": "Estimated slippage impact in USD",
+      "title": "Slippage Usd"
+    }
+  },
+  "required": [
+    "asset",
+    "quantity",
+    "unit_cost_usd"
+  ],
+  "title": "CostBasis",
+  "type": "object"
+}

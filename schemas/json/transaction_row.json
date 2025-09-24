@@ -1,0 +1,65 @@
+{
+  "description": "Normalized representation of an on-chain transaction.",
+  "properties": {
+    "hash": {
+      "description": "Hex-encoded transaction hash",
+      "title": "Hash",
+      "type": "string"
+    },
+    "block_number": {
+      "description": "Block number that included the transaction",
+      "title": "Block Number",
+      "type": "integer"
+    },
+    "from_address": {
+      "description": "Sender address in checksum or lowercase format",
+      "title": "From Address",
+      "type": "string"
+    },
+    "to_address": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Recipient address or null for contract creation",
+      "title": "To Address"
+    },
+    "value": {
+      "description": "Transfer value in wei",
+      "title": "Value",
+      "type": "integer"
+    },
+    "input": {
+      "description": "Hex-encoded call data payload",
+      "title": "Input",
+      "type": "string"
+    },
+    "status": {
+      "description": "Execution status flag as reported by the RPC provider",
+      "title": "Status",
+      "type": "string"
+    },
+    "timestamp": {
+      "description": "Block timestamp in UTC",
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "hash",
+    "block_number",
+    "from_address",
+    "value",
+    "input",
+    "status",
+    "timestamp"
+  ],
+  "title": "TransactionRow",
+  "type": "object"
+}

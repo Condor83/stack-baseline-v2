@@ -1,0 +1,29 @@
+{
+  "description": "Classifier output describing the inferred transaction intent.",
+  "properties": {
+    "type": {
+      "description": "Canonical operation type, e.g. transfer or swap",
+      "title": "Type",
+      "type": "string"
+    },
+    "confidence": {
+      "description": "Confidence score between 0 and 1",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "details": {
+      "additionalProperties": true,
+      "description": "Supplemental attributes from heuristic analysis",
+      "title": "Details",
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "confidence"
+  ],
+  "title": "Classification",
+  "type": "object"
+}

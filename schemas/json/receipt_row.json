@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "LogRow": {
+      "description": "EVM log row captured from a transaction receipt.",
+      "properties": {
+        "tx_hash": {
+          "description": "Transaction hash this log belongs to",
+          "title": "Tx Hash",
+          "type": "string"
+        },
+        "idx": {
+          "description": "Zero-based log index in the receipt",
+          "title": "Idx",
+          "type": "integer"
+        },
+        "address": {
+          "description": "Emitter contract address",
+          "title": "Address",
+          "type": "string"
+        },
+        "topics": {
+          "description": "List of indexed topics as hex strings",
+          "items": {
+            "type": "string"
+          },
+          "title": "Topics",
+          "type": "array"
+        },
+        "data": {
+          "description": "Hex-encoded log data blob",
+          "title": "Data",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tx_hash",
+        "idx",
+        "address",
+        "data"
+      ],
+      "title": "LogRow",
+      "type": "object"
+    }
+  },
+  "description": "Transaction receipt enriched with decoded logs.",
+  "properties": {
+    "hash": {
+      "description": "Transaction hash",
+      "title": "Hash",
+      "type": "string"
+    },
+    "gas_used": {
+      "description": "Total gas consumed",
+      "title": "Gas Used",
+      "type": "integer"
+    },
+    "effective_gas_price": {
+      "description": "Effective gas price in wei",
+      "title": "Effective Gas Price",
+      "type": "integer"
+    },
+    "logs": {
+      "description": "Ordered list of log entries",
+      "items": {
+        "$ref": "#/$defs/LogRow"
+      },
+      "title": "Logs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "hash",
+    "gas_used",
+    "effective_gas_price"
+  ],
+  "title": "ReceiptRow",
+  "type": "object"
+}

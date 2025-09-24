@@ -1,0 +1,66 @@
+{
+  "description": "Represents an open acquisition lot for FIFO/LIFO style accounting.",
+  "properties": {
+    "lot_id": {
+      "description": "Deterministic lot identifier",
+      "title": "Lot Id",
+      "type": "string"
+    },
+    "wallet_address": {
+      "description": "Owning wallet address",
+      "title": "Wallet Address",
+      "type": "string"
+    },
+    "asset": {
+      "description": "Asset symbol or contract address",
+      "title": "Asset",
+      "type": "string"
+    },
+    "quantity": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Quantity still open in the lot",
+      "title": "Quantity"
+    },
+    "unit_cost_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Cost per unit in USD",
+      "title": "Unit Cost Usd"
+    },
+    "opened_at": {
+      "description": "Timestamp when the lot was opened",
+      "format": "date-time",
+      "title": "Opened At",
+      "type": "string"
+    },
+    "tx_hash": {
+      "description": "Transaction hash that opened the lot",
+      "title": "Tx Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "lot_id",
+    "wallet_address",
+    "asset",
+    "quantity",
+    "unit_cost_usd",
+    "opened_at",
+    "tx_hash"
+  ],
+  "title": "LotOpen",
+  "type": "object"
+}

@@ -1,0 +1,74 @@
+{
+  "description": "Represents metrics derived from current and historical cost basis.",
+  "properties": {
+    "wallet_address": {
+      "description": "Wallet address the snapshot belongs to",
+      "title": "Wallet Address",
+      "type": "string"
+    },
+    "as_of": {
+      "description": "Timestamp the snapshot was computed",
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "realized_pnl_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Cumulative realized PnL in USD",
+      "title": "Realized Pnl Usd"
+    },
+    "unrealized_pnl_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Unrealized PnL in USD",
+      "title": "Unrealized Pnl Usd"
+    },
+    "cost_basis_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Cumulative cost basis in USD",
+      "title": "Cost Basis Usd"
+    },
+    "market_value_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Current market value in USD",
+      "title": "Market Value Usd"
+    }
+  },
+  "required": [
+    "wallet_address",
+    "as_of",
+    "realized_pnl_usd",
+    "unrealized_pnl_usd",
+    "cost_basis_usd",
+    "market_value_usd"
+  ],
+  "title": "PnlSnapshot",
+  "type": "object"
+}

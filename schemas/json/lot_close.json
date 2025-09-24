@@ -1,0 +1,92 @@
+{
+  "description": "Closing movement for an existing lot with realized PnL.",
+  "properties": {
+    "lot_id": {
+      "description": "Identifier of the lot being closed",
+      "title": "Lot Id",
+      "type": "string"
+    },
+    "wallet_address": {
+      "description": "Owning wallet address",
+      "title": "Wallet Address",
+      "type": "string"
+    },
+    "asset": {
+      "description": "Asset symbol or contract address",
+      "title": "Asset",
+      "type": "string"
+    },
+    "quantity": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Quantity closed in the event",
+      "title": "Quantity"
+    },
+    "proceeds_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Proceeds from the sale in USD",
+      "title": "Proceeds Usd"
+    },
+    "realized_pnl_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Realized profit or loss in USD",
+      "title": "Realized Pnl Usd"
+    },
+    "closed_at": {
+      "description": "Timestamp of the closing transaction",
+      "format": "date-time",
+      "title": "Closed At",
+      "type": "string"
+    },
+    "tx_hash": {
+      "description": "Transaction hash that triggered the close",
+      "title": "Tx Hash",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional commentary for audit trails",
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "lot_id",
+    "wallet_address",
+    "asset",
+    "quantity",
+    "proceeds_usd",
+    "realized_pnl_usd",
+    "closed_at",
+    "tx_hash"
+  ],
+  "title": "LotClose",
+  "type": "object"
+}
